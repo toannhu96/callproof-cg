@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Install Chromium for Playwright
+        run: pnpm --filter @tr/web exec playwright install --with-deps chromium
+      - name: End-to-end (real app; stand-ins for CoinGecko, X, Anthropic and Solana RPC; Chromium)
+        run: pnpm e2e
+      - name: Scan history for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  live-api:
+    # One real CoinGecko call per push and per day; the key never reaches the log.
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    steps:
+      - name: Call /key
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: |
+          if [ -z "$COINGECKO_API_KEY" ]; then echo "COINGECKO_API_KEY secret not set; skipping." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -H "x-cg-pro-api-key: $COINGECKO_API_KEY" https://pro-api.coingecko.com/api/v3/key)
+          echo "GET /key -> HTTP $code" >> "$GITHUB_STEP_SUMMARY"
+          test "$code" = "200"

@@ -1,0 +1,16 @@
+node_modules
+.next
+.output
+.wxt
+dist
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.vercel
+.pglite
+test-results
+playwright-report
+.e2e-db
+
+.claude

@@ -1,0 +1,21 @@
+{
+  "name": "callproof-x",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @tr/web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "db:generate": "pnpm --filter @tr/db generate",
+    "db:seed": "pnpm --filter @tr/db seed",
+    "probe": "pnpm --filter @tr/core probe",
+    "eval": "pnpm --filter @tr/core eval",
+    "e2e": "pnpm --filter @tr/web build && pnpm --filter @tr/web e2e",
+    "seed:posts": "pnpm --filter @tr/db seed:posts"
+  }
+}

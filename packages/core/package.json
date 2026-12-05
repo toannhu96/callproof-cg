@@ -1,0 +1,16 @@
+{
+  "name": "@tr/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./base58": "./src/base58.ts" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json",
+    "probe": "tsx scripts/probe.ts",
+    "eval": "tsx scripts/eval.ts"
+  },
+  "dependencies": { "zod": "^4.6.7" },
+  "devDependencies": { "tsx": "^4.20.0", "typescript": "^5.9.0", "vitest": "^5.1.1", "@types/node": "^22.0.0" }
+}

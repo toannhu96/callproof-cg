@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Design tokens: a ledger, or an audit receipt.
+ *
+ * Light: warm paper and near-black ink. The brand is a deep ink green, the colour
+ * of a stamp. A hit is green and a miss is brick red, and both are always paired
+ * with an icon or a word, never colour alone. Figures are set in a mono face.
+ * Dark: the same ledger read at night, on green-black rather than blue-black.
+ *
+ * Body and secondary text meet WCAG AA (4.5:1) on every surface they sit on.
+ * The vivid steps are for icons and marks only, not for text.
+ *
+ * Light values on :root; dark values under the OS preference (unless the viewer
+ * forced light) and again under the explicit toggle. CSS has no way to share the
+ * two dark blocks, so keep them identical.
+ */
+:root {
+  color-scheme: light;
+  --bg: #f7f3ea;
+  --surface: #fffdf8;
+  --surface-2: #f1ecdf;
+  --border: #e2dbc9;
+  --border-strong: #c9bfa6;
+  --text: #1b1a17;
+  --text-2: #524d46;
+  --text-3: #635d54;
+  --brand: #14532d;
+  --brand-hover: #0f3f22;
+  --accent: #17603a;
+  --accent-strong: #0f3f22;
+  --accent-soft: #e0eedf;
+  --series-1: #17603a;
+  --series-muted: #a59c86;
+  --good: #1a6b3c;
+  --good-vivid: #2f9e5b;
+  --good-soft: #dff0e0;
+  --bad: #a3341f;
+  --bad-vivid: #c8452c;
+  --bad-soft: #f7e1da;
+  --warn: #7a5200;
+  --warn-soft: #f8ecc8;
+  --neutral-soft: #ebe5d6;
+  --ring: #17603a;
+  --shadow-card: 0 1px 0 0 rgba(27, 26, 23, 0.04), 0 6px 20px -8px rgba(27, 26, 23, 0.14);
+  --radius-table: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12140f;
+    --surface: #1a1d17;
+    --surface-2: #22261e;
+    --border: #33382d;
+    --border-strong: #4a5040;
+    --text: #f1eee4;
+    --text-2: #b9b5a7;
+    --text-3: #a6a294;
+    --brand: #2c7549;
+    --brand-hover: #23603b;
+    --accent: #7fcf9b;
+    --accent-strong: #b4e6c4;
+    --accent-soft: #1f3327;
+    --series-1: #7fcf9b;
+    --series-muted: #6f7463;
+    --good: #6fcf8f;
+    --good-vivid: #4fbf78;
+    --good-soft: #1c3324;
+    --bad: #f08a70;
+    --bad-vivid: #e0603f;
+    --bad-soft: #40211a;
+    --warn: #e9c15a;
+    --warn-soft: #3a3013;
+    --neutral-soft: #2a2e25;
+    --ring: #7fcf9b;
+    --shadow-card: 0 0 0 1px rgba(0, 0, 0, 0.25);
+    --radius-table: 6px;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12140f;
+  --surface: #1a1d17;
+  --surface-2: #22261e;
+  --border: #33382d;
+  --border-strong: #4a5040;
+  --text: #f1eee4;
+  --text-2: #b9b5a7;
+  --text-3: #a6a294;
+  --brand: #2c7549;
+  --brand-hover: #23603b;
+  --accent: #7fcf9b;
+  --accent-strong: #b4e6c4;
+  --accent-soft: #1f3327;
+  --series-1: #7fcf9b;
+  --series-muted: #6f7463;
+  --good: #6fcf8f;
+  --good-vivid: #4fbf78;
+  --good-soft: #1c3324;
+  --bad: #f08a70;
+  --bad-vivid: #e0603f;
+  --bad-soft: #40211a;
+  --warn: #e9c15a;
+  --warn-soft: #3a3013;
+  --neutral-soft: #2a2e25;
+  --ring: #7fcf9b;
+  --shadow-card: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  --radius-table: 6px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-vivid: var(--good-vivid);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-vivid: var(--bad-vivid);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-neutral-soft: var(--neutral-soft);
+  --shadow-card: var(--shadow-card);
+  --font-sans: var(--font-text), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-figures), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+}
+
+/* Tables read like a ledger: small-caps column heads, ruled rows, figures right-aligned in mono. */
+.data-table {
+  width: 100%;
+  font-size: 14px;
+  border-radius: var(--radius-table);
+}
+.data-table thead th {
+  padding: 11px 10px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-strong);
+}
+.data-table tbody th,
+.data-table tbody td {
+  padding: 13px 10px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+}
+.data-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.data-table tbody tr:hover > * {
+  background: var(--surface-2);
+}
+.data-table .r {
+  text-align: right;
+}
+.data-table thead .r {
+  font-family: var(--font-sans);
+}
+.data-table tr > :first-child {
+  padding-left: 16px;
+}
+.data-table tr > :last-child {
+  padding-right: 16px;
+}
+
+/* Figures are set in the mono face and line up in columns everywhere. */
+.num,
+.data-table tbody .r {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+td,
+th {
+  font-variant-numeric: tabular-nums;
+}
+
+a,
+button {
+  transition: color 150ms ease, background-color 150ms ease, opacity 150ms ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 50;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--neutral-soft) 37%, var(--surface-2) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
