@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "lint": "tsc -p tsconfig.json",
     "test": "vitest run --passWithNoTests",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "smoke": "playwright test -c playwright.smoke.config.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.0",

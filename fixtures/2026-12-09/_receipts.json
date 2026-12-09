@@ -1,0 +1,126 @@
+[
+ {
+  "provider": "coingecko",
+  "endpoint": "/key",
+  "params": {},
+  "httpStatus": 200,
+  "errorCode": null,
+  "bodySha256": "0d15d66bd4716bbc1044d8c0f6d279cb233cc6efce84f5a1a17844c5267b2485",
+  "elapsedMs": 1432,
+  "attempts": 1,
+  "fetchedAt": "2026-12-09T06:15:17.133Z"
+ },
+ {
+  "provider": "coingecko",
+  "endpoint": "/search",
+  "params": {
+   "query": "BTC"
+  },
+  "httpStatus": 200,
+  "errorCode": null,
+  "bodySha256": "ffd128895ae5bcd11adde22ae8d2fe27c0a4d17f87b803def50bdda94a9f7d2c",
+  "elapsedMs": 481,
+  "attempts": 1,
+  "fetchedAt": "2026-12-09T06:15:17.619Z"
+ },
+ {
+  "provider": "coingecko",
+  "endpoint": "/coins/bonk",
+  "params": {
+   "localization": "false",
+   "tickers": "false",
+   "market_data": "false",
+   "community_data": "false",
+   "developer_data": "false",
+   "sparkline": "false"
+  },
+  "httpStatus": 200,
+  "errorCode": null,
+  "bodySha256": "405508d51928bb317838484b975725499971c9b57e45ba5e23a8673f28d3d816",
+  "elapsedMs": 390,
+  "attempts": 1,
+  "fetchedAt": "2026-12-09T06:15:18.014Z"
+ },
+ {
+  "provider": "coingecko",
+  "endpoint": "/coins/bitcoin/market_chart/range",
+  "params": {
+   "vs_currency": "usd",
+   "from": "1796105715",
+   "to": "1796192115"
+  },
+  "httpStatus": 200,
+  "errorCode": null,
+  "bodySha256": "9d4567a3d1ed8b382f60714a352da9812fdba9fcc13121542c592faf3f1a5006",
+  "elapsedMs": 388,
+  "attempts": 1,
+  "fetchedAt": "2026-12-09T06:15:18.482Z"
+ },
+ {
+  "provider": "coingecko",
+  "endpoint": "/simple/price",
+  "params": {
+   "ids": "bitcoin,solana",
+   "vs_currencies": "usd"
+  },
+  "httpStatus": 200,
+  "errorCode": null,
+  "bodySha256": "d9d2a7c57f0e682026399a90594dccf996a0f66876db552d3b8b5402e67ac166",
+  "elapsedMs": 279,
+  "attempts": 1,
+  "fetchedAt": "2026-12-09T06:15:18.766Z"
+ },
+ {
+  "provider": "coingecko",
+  "endpoint": "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "params": {},
+  "httpStatus": 200,
+  "errorCode": null,
+  "bodySha256": "3cc027ff29a07b647a4f8ba6b70d9b0c3e1c7b5fd50c294f46e12534a8a2ea0f",
+  "elapsedMs": 360,
+  "attempts": 1,
+  "fetchedAt": "2026-12-09T06:15:19.131Z"
+ },
+ {
+  "provider": "coingecko",
+  "endpoint": "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/info",
+  "params": {},
+  "httpStatus": 200,
+  "errorCode": null,
+  "bodySha256": "c63033cd14d776a9f6baa6b2591ba8978cdb68b62875a5539897491c150ed7be",
+  "elapsedMs": 333,
+  "attempts": 1,
+  "fetchedAt": "2026-12-09T06:15:19.466Z"
+ },
+ {
+  "provider": "coingecko",
+  "endpoint": "/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/ohlcv/minute",
+  "params": {
+   "aggregate": "1",
+   "before_timestamp": "1796192115",
+   "limit": "30",
+   "currency": "usd",
+   "include_empty_intervals": "true",
+   "include_inactive_source": "true"
+  },
+  "httpStatus": 200,
+  "errorCode": null,
+  "bodySha256": "5f3a5a008d264da9e9b25657e6942784270b83b3d683c1b2f2bd8b6158a742fb",
+  "elapsedMs": 373,
+  "attempts": 1,
+  "fetchedAt": "2026-12-09T06:15:19.841Z"
+ },
+ {
+  "provider": "coingecko",
+  "endpoint": "/onchain/simple/networks/solana/token_price/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "params": {
+   "include_inactive_source": "true"
+  },
+  "httpStatus": 200,
+  "errorCode": null,
+  "bodySha256": "5dbbebd495cba2c96c35fc6c4e683798aed79623d20b22a3ec7fafcc433fd03c",
+  "elapsedMs": 352,
+  "attempts": 1,
+  "fetchedAt": "2026-12-09T06:15:20.195Z"
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "data": {
+  "attributes": {
+   "token_prices": {
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": 0.0000018830939623827366
+   },
+   "last_trade_timestamp": {
+    "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": "1796796866"
+   }
+  },
+  "id": "a3061dcf-a54d-41dd-944f-7b1c14f7af84",
+  "type": "simple_token_price"
+ }
+}

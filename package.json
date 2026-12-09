@@ -16,6 +16,7 @@
     "probe": "pnpm --filter @tr/core probe",
     "eval": "pnpm --filter @tr/core eval",
     "e2e": "NEXT_PUBLIC_SITE_URL=http://localhost:3200 pnpm --filter @tr/web build && pnpm --filter @tr/web e2e",
-    "seed:posts": "pnpm --filter @tr/db seed:posts"
+    "seed:posts": "pnpm --filter @tr/db seed:posts",
+    "smoke": "pnpm --filter @tr/web smoke"
   }
 }

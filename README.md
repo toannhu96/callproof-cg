@@ -4,7 +4,7 @@
 
 Built for **Long Tail: a CoinGecko API × Superteam Solana hackathon**, Analytics, Data & Media track.
 
-- Live app: _add the deployed URL here_
+- Live app: https://callproof-cg.vercel.app
 - Demo video (under 3 minutes): _add the link here_
 
 ## What it does
