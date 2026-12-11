@@ -5,7 +5,7 @@
 Built for **Long Tail: a CoinGecko API × Superteam Solana hackathon**, Analytics, Data & Media track.
 
 - Live app: https://callproof-cg.vercel.app
-- Demo video (under 3 minutes): _add the link here_
+- Demo video (under 3 minutes): https://x.com/toannhu_it/status/2131441606838657273
 
 ## What it does
 
@@ -148,7 +148,23 @@ See [docs/limitations.md](docs/limitations.md). The main ones:
 
 ## Screenshots
 
-_Add two to four screenshots or GIFs here: the home feed, a call page with receipts, the Solana proof section, and the leaderboard._
+Taken from the live app.
+
+**Home: check a call, and the most-liked vs most-right comparison**
+
+![Home page](docs/screenshots/home.png)
+
+**A call page: the post, the verdict and the graded outcome at each horizon**
+
+![Call page](docs/screenshots/call.png)
+
+**Proof on Solana and the receipts behind every number**
+
+![Solana proof and receipts](docs/screenshots/proof-and-receipts.png)
+
+**Leaderboard: does popularity track accuracy?**
+
+![Leaderboard](docs/screenshots/leaderboard.png)
 
 ## Licence and credits
 
